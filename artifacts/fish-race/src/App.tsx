@@ -56,6 +56,7 @@ function App() {
   const [length, setLength] = useState("");
   const [location, setLocation] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const leaderboard = useMemo(() => {
     return [...catches].sort((a, b) => b.weight - a.weight);
@@ -227,7 +228,20 @@ function App() {
     setLength("");
     setLocation("");
     setImageUrl("");
+    setImagePreview(null);
     setTab("home");
+  }
+
+  function handleImagePick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string;
+      setImageUrl(dataUrl);
+      setImagePreview(dataUrl);
+    };
+    reader.readAsDataURL(file);
   }
 
   function deleteCatch(id: string) {
@@ -346,12 +360,24 @@ function App() {
               placeholder="T.ex. Drevviken"
             />
 
-            <label>Bildlänk</label>
-            <input
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://..."
-            />
+            <label>Foto</label>
+            <label className="imagePicker">
+              {imagePreview ? (
+                <img src={imagePreview} alt="Förhandsgranskning" className="imagePickerPreview" />
+              ) : (
+                <div className="imagePickerPlaceholder">
+                  <Fish size={28} />
+                  <span>Välj eller ta ett foto</span>
+                </div>
+              )}
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                onChange={handleImagePick}
+                style={{ display: "none" }}
+              />
+            </label>
 
             <button className="primaryButton full" onClick={addCatch}>
               Spara fångst
