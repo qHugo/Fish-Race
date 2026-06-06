@@ -1,0 +1,7 @@
+[build]
+  command = "npm install -g pnpm && pnpm install && pnpm --filter @workspace/fish-race run build"
+  publish = "artifacts/fish-race/dist/public"
+
+[build.environment]
+  NODE_VERSION = "20"
+  BASE_PATH    = "/"
