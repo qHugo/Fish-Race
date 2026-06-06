@@ -373,7 +373,6 @@ function App() {
               <input
                 type="file"
                 accept="image/*"
-                capture="environment"
                 onChange={handleImagePick}
                 style={{ display: "none" }}
               />
