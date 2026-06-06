@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "FishRace"
+version = "1.0.0"
+id = "artifacts/fish-race"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18505
+
+[services.development]
+run = "pnpm --filter @workspace/fish-race run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fish-race", "run", "build" ]
+publicDir = "artifacts/fish-race/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18505"
+BASE_PATH = "/"
